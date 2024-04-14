@@ -13,7 +13,16 @@ To save a bookmarklet, create a new bookmark in your web browser, and put this c
 ## Extract prompts
 
 ```js
-var prompts_text = [...document.querySelectorAll("div.w-full > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)")].filter(v => v.className==='').map(q => q.innerHTML).reduce((o,n) => `${o}\n\n${n}`,""); alert(`${prompts_text}`);
+var prompts_text = [
+    ...document.querySelectorAll(
+        "div.w-full > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)"
+    )
+].filter(
+    v => v.className===''
+).map(q => q.innerHTML).reduce(
+    (o,n) => `${o}\n\n${n}`
+    ,"");
+alert(`${prompts_text}`);
 
 ```
 
